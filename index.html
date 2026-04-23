@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>DEPMT企业创新发展诊断系统 | 1-10分输入·百分制自动出分</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background: #f0f2f5;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #1e2a3a;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            margin-bottom: 28px;
+            padding: 20px 24px;
+            transition: all 0.2s;
+        }
+        .card-header {
+            font-size: 1.6rem;
+            font-weight: 700;
+            border-left: 6px solid #2c7da0;
+            padding-left: 16px;
+            margin-bottom: 20px;
+            color: #0b3b4f;
+        }
+        .sub-header {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 16px 0 12px 0;
+            background: #e9f0f5;
+            padding: 8px 14px;
+            border-radius: 30px;
+            color: #1f5068;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .score-item {
+            background: #f9fafc;
+            border-radius: 20px;
+            padding: 12px 16px;
+            transition: 0.1s;
+            border: 1px solid #e2e8f0;
+        }
+        .score-label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .score-label span:first-child {
+            font-size: 0.95rem;
+            color: #2c3e50;
+        }
+        .score-label .hint {
+            font-size: 0.7rem;
+            color: #7f8c8d;
+            font-weight: normal;
+        }
+        input.score-input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 1rem;
+            text-align: center;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        input.score-input:focus {
+            border-color: #2c7da0;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(44,125,160,0.2);
+        }
+        .info-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-bottom: 20px;
+            align-items: flex-end;
+        }
+        .info-field {
+            flex: 1;
+            min-width: 180px;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            color: #2c5a6e;
+        }
+        select, input[type="text"] {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 30px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95rem;
+            background: white;
+        }
+        button {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-top: 12px;
+            width: 100%;
+        }
+        button:hover {
+            background: #1f5e7a;
+            transform: translateY(-1px);
+        }
+        .result-area {
+            background: #eef2f7;
+            border-radius: 28px;
+            padding: 24px;
+            margin-top: 20px;
+        }
+        .result-header {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: #0a4b6e;
+        }
+        .radar-placeholder {
+            background: #ffffffc9;
+            border-radius: 24px;
+            padding: 16px;
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+        .flex-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 12px 18px;
+            min-width: 150px;
+            flex: 1;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .level-badge {
+            display: inline-block;
+            background: #2c7da0;
+            color: white;
+            border-radius: 40px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        hr {
+            margin: 24px 0;
+            border-color: #dce5ec;
+        }
+        footer {
+            text-align: center;
+            margin: 30px 0 10px;
+            font-size: 0.75rem;
+            color: #6c86a3;
+        }
+        .note {
+            font-size: 0.75rem;
+            color: #6c7a89;
+            background: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 16px;
+            margin-top: 12px;
+        }
+        @media (max-width: 700px) {
+            .card { padding: 16px; }
+            .score-label span:first-child { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card" style="background: linear-gradient(135deg, #1e4762 0%, #143b50 100%); color: white; text-align: center;">
+        <h1 style="margin:0 0 8px 0;">🏨 DEPMT 企业创新发展诊断系统</h1>
+        <p style="margin:0; opacity:0.9;">企业整体管理能力 · 量化诊断 · 1-10分输入 → 百分制自动评分</p>
+        <p style="font-size:0.8rem; margin-top:12px;">基于道特DEPMT诊断模型（战略·项目·运营·组织·财务·知识·思想）<br>⭐ 每个指标1分（很低）~ 10分（卓越），系统将自动换算为百分制，最终各项满分100分。</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">📋 企业基本信息</div>
+        <div class="info-row">
+            <div class="info-field">
+                <label>🏢 企业名称</label>
+                <input type="text" id="companyName" placeholder="例：A酒店集团" value="A酒店">
+            </div>
+            <div class="info-field">
+                <label>📈 企业发展阶段 <span style="font-weight:normal;">(影响权重)</span></label>
+                <select id="stageSelect">
+                    <option value="创业级">创业阶段 (0-3年) 创新突破优先</option>
+                    <option value="持续级" selected>持续阶段 (4-20年) 战略+项目核心</option>
+                    <option value="永续级">永续阶段 (21年以上) 知识+思想传承</option>
+                </select>
+            </div>
+        </div>
+        <div class="note">✅ 评分说明：每个指标请根据企业实际情况打1-10分（1=非常弱/极不成熟，10=卓越/完善）。系统自动将您的打分乘以10换算为百分制（例如8分→80分），并依据DEPMT模型加权计算各领域得分及企业总体得分（满分100分）。</div>
+    </div>
+
+    <form id="diagnosticForm">
+        <!-- 1. 战略主导领域 -->
+        <div class="card">
+            <div class="card-header">🎯 1. 战略主导领域</div>
+            <div class="sub-header">📌 成效指标 (30%)</div>
+            <div class="grid-2">
+                <div class="score-item"><div class="score-label"><span>年度战略目标达成率</span><span class="hint">1~10分</span></div><input type="number" class="score-input" data-category="strategy" data-key="annualRate" min="1" max="10" value="5" step="1"></div>
+            </div>
+            <div class="sub-header">📌 成果指标 (70%) — 核心能力评分</div>
+            <div class="grid-2">
+                <div class="score-item"><div class="score-label"><span>战略分析 (宏观/行业/标杆/业务评估)</span></div><input type="number" class="score-input" data-category="strategy" data-key="analysis" min="1" max="10" value="6" step="1"></div>
+                <div class="score-item"><div class="score-label"><span>战略规划 (目标/定位/路径/举措/任务清单等)</span></div><input type="number" class="score-input" data-category="strategy" data-key="plan" min="1" max="10" value="6" step="1"></div>
+                <div class="score-item"><div class="score-label"><span>战略实施 (宣贯/验收/任务执行)</span></div><input type="number" class="score-input" data-category="strategy" data-key="implement" min="1" max="10" value="4" step="1"></div>
+                <div class="score-item"><div class="score-label"><span>战略考核修正 (绩效评价/偏差/纠偏)</span></div><input type="number" class="score-input" data-category="strategy" data-key="correct" min="1" max="10" value="3" step="1"></div>
+            </div>
+        </div>
+
+        <!-- 2. 项目创新领域 (权重占比高) -->
+        <div class="card">
+            <div class="card-header">🚀 2. 项目创新领域</div>
+            <div class="sub-header">📊 成效指标 (40%)</div>
+            <div class="grid-2">
+                <div class="score-item"><span>项目孵化能力 (新项目数量/占比)</span><input type="number" class="score-input" data-category="project" data-key="incubation" min="1" max="10" value="5" step="1"></div>
+                <div class="score-item"><span>项目成就与结果 (战略支持度/成功率/转化率)</span><input type="number" class="score-input" data-category="project" data-key="achievement" min="1" max="10" value="4" step="1"></div>
+                <div class="score-item"><span>客户满意度</span><input type="number" class="score-input" data-category="project" data-key="customerSat" min="1" max="10" value="6" step="1"></div>
+                <div class="score-item"><span>人员满意度 (团队+管控)</span><input type="number" class="score-input" data-category="project" data-key="staffSat" min="1" max="10" value="5" step="1"></div>
+            </div>
+            <div class="sub-header">📄 成果指标 (60%)</div>
+            <div class="grid-2">
+                <div class="score-item"><span>项目管理制度规范</span><input type="number" class="score-input" data-category="project" data-key="norm" min="1" max="10" value="5" step="1"></div>
+                <div class="score-item"><span>项目管理流程工具</span><input type="number" class="score-input" data-category="project" data-key="processTool" min="1" max="10" value="5" step="1"></div>
+                <div class="score-item"><span>项目管理组织职责</span><input type="number" class="score-input" data-category="project" data-key="orgDuty" min="1" max="10" value="5" step="1"></div>
+                <div class="score-item"><span>多项目管控职能 (PMO等)</span><input type="number" class="score-input" data-category="project" data-key="multiControl" min="1" max="10" value="4" step="1"></div>
+                <div class="score-item"><span>项目管理信息系统</span><input type="number" class="score-input" data-category="project" data-key="mis" min="1" max="10" value="4" step="1"></div>
+            </div>
+        </div>
+
+        <!-- 3. 运营高效领域 -->
+        <div class="card">
+            <div class="card-header">⚙️ 3. 运营高效领域</div>
+            <div class="grid-2"><div class="score-item"><span>主流程运营指标达成率 (RevPAR/OCC等)</span><input type="number" class="score-input" data-category="operation" data-key="mainKpi" min="1" max="10" value="5" step="1"></div></div>
+            <div class="sub-header">运营成果指标 (组织/流程/IT)</div>
+            <div class="grid-2">
+                <div class="score-item"><span>组织子系统 (部门/岗位职责清晰度)</span><input type="number" class="score-input" data-category="operation" data-key="orgSub" min="1" max="10" value="7" step="1"></div>
+                <div class="score-item"><span>流程制度子系统 (流程图/跨部门协作)</span><input type="number" class="score-input" data-category="operation" data-key="processSub" min="1" max="10" value="4" step="1"></div>
+                <div class="score-item"><span>IT子系统支撑 (酒店系统/数字化)</span><input type="number" class="score-input" data-category="operation" data-key="itSub" min="1" max="10" value="5" step="1"></div>
+            </div>
+        </div>
+
+        <!-- 4. 组织保障领域 -->
+        <div class="card">
+            <div class="card-header">👥 4. 组织保障领域</div>
+            <div class="sub-header">组织成效指标 (权重30%)</div>
+            <div class="grid-2">
+                <div class="score-item"><span>组织管理成效 (架构完善/职责覆盖)</span><input type="number" class="score-input" data-category="organization" data-key="orgEff" min="1" max="10" value="8" step="1"></div>
+                <div class="score-item"><span>人员管理成效 (聘用/满意度/稳定率)</span><input type="number" class="score-input" data-category="organization" data-key="hrEff" min="1" max="10" value="5" step="1"></div>
+                <div class="score-item"><span>薪酬绩效成效 (覆盖率/满意度)</span><input type="number" class="score-input" data-category="organization" data-key="salaryEff" min="1" max="10" value="6" step="1"></div>
+            </div>
+            <div class="sub-header">人员能力指标 (权重40%)</div>
+            <div class="grid-2">
+                <div class="score-item"><span>战略管理人员能力水平</span><input type="number" class="score-input" data-category="organization" data-key="capStrategic" min="1" max="10" value="6" step="1"></div>
+                <div class="score-item"><span>项目管理人员能力水平</span><input type="number" class="score-input" data-category="organization" data-key="capProject" min="1" max="10" value="5" step="1"></div>
+                <div class="score-item"><span>运营管理人员能力水平</span><input type="number" class="score-input" data-category="organization" data-key="capOperation" min="1" max="10" value="6" step="1"></div>
+                <div class="score-item"><span>组织管理人员能力水平</span><input type="number" class="score-input" data-category="organization" data-key="capOrg" min="1" max="10" value="6" step="1"></div>
+                <div class="score-item"><span>财务管理人员能力水平</span><input type="number" class="score-input" data-category="organization" data-key="capFinance" min="1" max="10" value="5" step="1"></div>
+            </div>
+            <div class="sub-header">组织成果指标 (权重30%)</div>
+            <div class="grid-2">
+                <div class="score-item"><span>组织管理成果 (架构/职责/内控)</span><input type="number" class="score-input" data-category="organization" data-key="orgResult" min="1" max="10" value="7" step="1"></div>
+                <div class="score-item"><span>人事管理成果 (制度/流程/系统)</span><input type="number" class="score-input" data-category="organization" data-key="hrResult" min="1" max="10" value="6" step="1"></div>
+                <div class="score-item"><span>薪酬绩效管理成果 (制度/评价系统)</span><input type="number" class="score-input" data-category="organization" data-key="salaryResult" min="1" max="10" value="5" step="1"></div>
+            </div>
+        </div>
+
+        <!-- 5. 财务成效领域 -->
+        <div class="card">
+            <div class="card-header">💰 5. 财务成效领域</div>
+            <div class="sub-header">财务成效指标 (30%)</div>
+            <div class="grid-2">
+                <div class="score-item"><span>盈利能力成效 (资产报酬率/利润率)</span><input type="number" class="score-input" data-category="finance" data-key="profit" min="1" max="10" value="5" step="1"></div>
+                <div class="score-item"><span>营运能力成效 (周转率指标)</span><input type="number" class="score-input" data-category="finance" data-key="operateEff" min="1" max="10" value="5" step="1"></div>
+                <div class="score-item"><span>偿债能力成效</span><input type="number" class="score-input" data-category="finance" data-key="debt" min="1" max="10" value="5" step="1"></div>
+            </div>
+            <div class="sub-header">财务管理成果指标 (70%)</div>
+            <div class="grid-2">
+                <div class="score-item"><span>财务战略决策及支持体系</span><input type="number" class="score-input" data-category="finance" data-key="strategySupport" min="1" max="10" value="4" step="1"></div>
+                <div class="score-item"><span>财务控制与执行体系 (预算/绩效考核)</span><input type="number" class="score-input" data-category="finance" data-key="controlExec" min="1" max="10" value="6" step="1"></div>
+                <div class="score-item"><span>运营管理与维护体系 (现金流/流程/数字化)</span><input type="number" class="score-input" data-category="finance" data-key="opsMgmt" min="1" max="10" value="5" step="1"></div>
+            </div>
+        </div>
+
+        <!-- 6. 知识指导层级 -->
+        <div class="card">
+            <div class="card-header">📚 6. 知识指导层级</div>
+            <div class="sub-header">知识成效指标 (30%)</div>
+            <div class="grid-2">
+                <div class="score-item"><span>经验提炼知识化 (知识库更新)</span><input type="number" class="score-input" data-category="knowledge" data-key="expRefine" min="1" max="10" value="4" step="1"></div>
+                <div class="score-item"><span>企业知识系统化 (知识运用比例)</span><input type="number" class="score-input" data-category="knowledge" data-key="sysKnow" min="1" max="10" value="4" step="1"></div>
+                <div class="score-item"><span>外部知识内部化 (认证通过率)</span><input type="number" class="score-input" data-category="knowledge" data-key="external" min="1" max="10" value="5" step="1"></div>
+                <div class="score-item"><span>个人知识企业化 (课程开发)</span><input type="number" class="score-input" data-category="knowledge" data-key="personal" min="1" max="10" value="3" step="1"></div>
+            </div>
+            <div class="sub-header">知识成果指标 (70%)</div>
+            <div class="grid-2">
+                <div class="score-item"><span>知识开发 (知识库/工具库)</span><input type="number" class="score-input" data-category="knowledge" data-key="dev" min="1" max="10" value="3" step="1"></div>
+                <div class="score-item"><span>专业展现 (课程/讲师库/学习组织)</span><input type="number" class="score-input" data-category="knowledge" data-key="present" min="1" max="10" value="4" step="1"></div>
+                <div class="score-item"><span>能力复制 (复制方案成熟度)</span><input type="number" class="score-input" data-category="knowledge" data-key="copy" min="1" max="10" value="2" step="1"></div>
+            </div>
+        </div>
+
+        <!-- 7. 思想传承层级 -->
+        <div class="card">
+            <div class="card-header">🌟 7. 思想传承层级</div>
+            <div class="grid-2">
+                <div class="score-item"><span>使命愿景清晰度与感召力</span><input type="number" class="score-input" data-category="ideology" data-key="mission" min="1" max="10" value="6" step="1"></div>
+                <div class="score-item"><span>理念与价值观内化程度</span><input type="number" class="score-input" data-category="ideology" data-key="values" min="1" max="10" value="5" step="1"></div>
+                <div class="score-item"><span>管理法则/经营哲学落地</span><input type="number" class="score-input" data-category="ideology" data-key="rules" min="1" max="10" value="4" step="1"></div>
+            </div>
+        </div>
+        
+        <button type="button" id="generateReportBtn">✨ 生成诊断报告 & 百分制自动评分 ✨</button>
+    </form>
+
+    <!-- 结果展示区 -->
+    <div id="resultPanel" class="result-area" style="display: none;">
+        <div class="result-header">📊 DEPMT 诊断报告（百分制）</div>
+        <div id="reportContent"></div>
+        <div class="radar-placeholder" id="radarChartContainer">
+            <canvas id="radarCanvas" width="500" height="400" style="max-width:100%; height:auto; background:white; border-radius:20px;"></canvas>
+        </div>
+        <div class="note" style="margin-top:20px;">✔ 基于DEPMT诊断模型计算，每个指标1-10分已自动换算为0-100分。各领域得分及企业总体得分均为百分制（最高100分）。等级标准：持续改进级(>95分)，卓越级(81-95)，优秀级(60-80)，简单级(21-59)，初始级(≤20)。现场可结合报告深度解读提升路径。</div>
+    </div>
+    <footer>道特DEPMT诊断系统 · 企业整体管理能力量化工具 · 1-10分输入 → 百分制结果 · 专家现场解答支撑</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+    // ---------- 权重配置（根据发展阶段动态调整）--------
+    const STAGE_WEIGHTS = {
+        "创业级": { strategy: 0.18, project: 0.36, operation: 0.09, organization: 0.18, finance: 0.09, knowledge: 0.05, ideology: 0.05 },
+        "持续级": { strategy: 0.16, project: 0.32, operation: 0.08, organization: 0.16, finance: 0.08, knowledge: 0.10, ideology: 0.10 },
+        "永续级": { strategy: 0.10, project: 0.20, operation: 0.05, organization: 0.10, finance: 0.05, knowledge: 0.25, ideology: 0.25 }
+    };
+
+    // 通用辅助函数：获取输入值并转为百分制 (原始1-10 -> 乘以10)
+    function getScore100(category, key) {
+        let val = parseFloat(document.querySelector(`input[data-category="${category}"][data-key="${key}"]`).value);
+        if (isNaN(val)) val = 1;
+        return val * 10;   // 百分制核心转换：1分→10分，10分→100分
+    }
+
+    // 战略领域得分 (0-100)
+    function computeStrategyScores() {
+        let annualRate = getScore100("strategy", "annualRate");
+        let analysis = getScore100("strategy", "analysis");
+        let plan = getScore100("strategy", "plan");
+        let implement = getScore100("strategy", "implement");
+        let correct = getScore100("strategy", "correct");
+        let outcomeScore = analysis * 0.1 + plan * 0.6 + implement * 0.1 + correct * 0.2;
+        let effectScore = annualRate;
+        let total = effectScore * 0.3 + outcomeScore * 0.7;
+        return Math.min(100, Math.max(0, total));
+    }
+
+    function computeProjectScores() {
+        let incub = getScore100("project", "incubation");
+        let achiev = getScore100("project", "achievement");
+        let custSat = getScore100("project", "customerSat");
+        let staffSat = getScore100("project", "staffSat");
+        let norm = getScore100("project", "norm");
+        let procTool = getScore100("project", "processTool");
+        let orgDuty = getScore100("project", "orgDuty");
+        let multiCtrl = getScore100("project", "multiControl");
+        let mis = getScore100("project", "mis");
+        let effectPart = incub * 0.15 + achiev * 0.6 + custSat * 0.1 + staffSat * 0.15;
+        let outcomePart = (norm + procTool + orgDuty + multiCtrl + mis) / 5; 
+        let total = effectPart * 0.4 + outcomePart * 0.6;
+        return Math.min(100, Math.max(0, total));
+    }
+
+    function computeOperationScores() {
+        let mainKpi = getScore100("operation", "mainKpi");
+        let orgSub = getScore100("operation", "orgSub");
+        let procSub = getScore100("operation", "processSub");
+        let itSub = getScore100("operation", "itSub");
+        let outcomeWeighted = orgSub * 0.4 + procSub * 0.4 + itSub * 0.2;
+        let total = mainKpi * 0.8 + outcomeWeighted * 0.2;
+        return Math.min(100, Math.max(0, total));
+    }
+
+    function computeOrganizationScores() {
+        let orgEff = getScore100("organization", "orgEff");
+        let hrEff = getScore100("organization", "hrEff");
+        let salaryEff = getScore100("organization", "salaryEff");
+        let capStra = getScore100("organization", "capStrategic");
+        let capProj = getScore100("organization", "capProject");
+        let capOps = getScore100("organization", "capOperation");
+        let capOrgM = getScore100("organization", "capOrg");
+        let capFin = getScore100("organization", "capFinance");
+        let orgResult = getScore100("organization", "orgResult");
+        let hrResult = getScore100("organization", "hrResult");
+        let salaryResult = getScore100("organization", "salaryResult");
+        let effectPart = orgEff * 0.3 + hrEff * 0.35 + salaryEff * 0.35;
+        let capPart = (capStra + capProj + capOps + capOrgM + capFin) / 5;
+        let outcomePart = orgResult * 0.4 + hrResult * 0.3 + salaryResult * 0.3;
+        let total = effectPart * 0.3 + capPart * 0.4 + outcomePart * 0.3;
+        return Math.min(100, Math.max(0, total));
+    }
+
+    function computeFinanceScores() {
+        let profit = getScore100("finance", "profit");
+        let operateEff = getScore100("finance", "operateEff");
+        let debt = getScore100("finance", "debt");
+        let strategySup = getScore100("finance", "strategySupport");
+        let controlExec = getScore100("finance", "controlExec");
+        let opsMgmt = getScore100("finance", "opsMgmt");
+        let effectPart = profit * 0.4 + operateEff * 0.3 + debt * 0.3;
+        let outcomePart = strategySup * 0.4 + controlExec * 0.3 + opsMgmt * 0.3;
+        let total = effectPart * 0.3 + outcomePart * 0.7;
+        return Math.min(100, Math.max(0, total));
+    }
+
+    function computeKnowledgeScores() {
+        let exp = getScore100("knowledge", "expRefine");
+        let sys = getScore100("knowledge", "sysKnow");
+        let ext = getScore100("knowledge", "external");
+        let per = getScore100("knowledge", "personal");
+        let dev = getScore100("knowledge", "dev");
+        let present = getScore100("knowledge", "present");
+        let copy = getScore100("knowledge", "copy");
+        let effectPart = (exp + sys + ext + per) / 4;
+        let outcomePart = dev * 0.2 + present * 0.6 + copy * 0.2;
+        let total = effectPart * 0.3 + outcomePart * 0.7;
+        return Math.min(100, Math.max(0, total));
+    }
+
+    function computeIdeologyScores() {
+        let mis = getScore100("ideology", "mission");
+        let val = getScore100("ideology", "values");
+        let rules = getScore100("ideology", "rules");
+        return mis * 0.4 + val * 0.3 + rules * 0.3;
+    }
+
+    function getLevel(score) {
+        if (score > 95) return "持续改进级";
+        if (score >= 81) return "卓越级";
+        if (score >= 60) return "优秀级";
+        if (score >= 21) return "简单级";
+        return "初始级";
+    }
+
+    function renderReport() {
+        const stage = document.getElementById("stageSelect").value;
+        const company = document.getElementById("companyName").value.trim() || "企业";
+        const weights = STAGE_WEIGHTS[stage];
+        
+        let strategyScore = computeStrategyScores();
+        let projectScore = computeProjectScores();
+        let operationScore = computeOperationScores();
+        let orgScore = computeOrganizationScores();
+        let financeScore = computeFinanceScores();
+        let knowledgeScore = computeKnowledgeScores();
+        let ideologyScore = computeIdeologyScores();
+        
+        let overall = strategyScore*weights.strategy + projectScore*weights.project + operationScore*weights.operation +
+                      orgScore*weights.organization + financeScore*weights.finance + knowledgeScore*weights.knowledge + ideologyScore*weights.ideology;
+        overall = Math.min(100, Math.max(0, overall));
+        
+        const strategyLvl = getLevel(strategyScore);
+        const projectLvl = getLevel(projectScore);
+        const opLvl = getLevel(operationScore);
+        const orgLvl = getLevel(orgScore);
+        const finLvl = getLevel(financeScore);
+        const knowLvl = getLevel(knowledgeScore);
+        const ideoLvl = getLevel(ideologyScore);
+        const corpLvl = getLevel(overall);
+        
+        let html = `<div style="font-size:1.2rem; font-weight:bold;">${company}  · 发展阶段：${stage}</div>
+        <div class="flex-stats">
+            <div class="stat-card">🎯 战略主导: ${strategyScore.toFixed(1)}分<br><span class="level-badge">${strategyLvl}</span></div>
+            <div class="stat-card">🚀 项目创新: ${projectScore.toFixed(1)}分<br><span class="level-badge">${projectLvl}</span></div>
+            <div class="stat-card">⚙️ 运营高效: ${operationScore.toFixed(1)}分<br><span class="level-badge">${opLvl}</span></div>
+            <div class="stat-card">👥 组织保障: ${orgScore.toFixed(1)}分<br><span class="level-badge">${orgLvl}</span></div>
+            <div class="stat-card">💰 财务成效: ${financeScore.toFixed(1)}分<br><span class="level-badge">${finLvl}</span></div>
+            <div class="stat-card">📚 知识指导: ${knowledgeScore.toFixed(1)}分<br><span class="level-badge">${knowLvl}</span></div>
+            <div class="stat-card">🌟 思想传承: ${ideologyScore.toFixed(1)}分<br><span class="level-badge">${ideoLvl}</span></div>
+        </div>
+        <hr>
+        <div style="font-size:1.6rem; font-weight:800;">🏆 企业总体诊断得分: ${overall.toFixed(1)} 分 · 等级: ${corpLvl}</div>
+        <div class="note" style="margin-top:16px;">🔍 诊断解读: ${corpLvl==='持续改进级'?'管理成熟度顶尖，具备持续引领能力':corpLvl==='卓越级'?'体系完备，处于行业优秀水准':corpLvl==='优秀级'?'基础良好，有显著提升空间':corpLvl==='简单级'?'初步构建，需系统强化':'亟待突破，建议从项目创新与战略主导切入'}。<br>
+        📌 根据现场解答环节，可重点针对低分领域制定“四步走”提升路径：战略校准→项目突破→运营优化→组织赋能，并强化知识传承。</div>`;
+        
+        document.getElementById("reportContent").innerHTML = html;
+        document.getElementById("resultPanel").style.display = "block";
+        
+        // 绘制雷达图
+        const ctx = document.getElementById('radarCanvas').getContext('2d');
+        if (window.radarChart) window.radarChart.destroy();
+        window.radarChart = new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['战略主导', '项目创新', '运营高效', '组织保障', '财务成效', '知识指导', '思想传承'],
+                datasets: [{
+                    label: `${company} 管理能力 (百分制)`,
+                    data: [strategyScore, projectScore, operationScore, orgScore, financeScore, knowledgeScore, ideologyScore],
+                    backgroundColor: 'rgba(44,125,160,0.2)',
+                    borderColor: '#2c7da0',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#1f5e7a',
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: { r: { beginAtZero: true, max: 100, ticks: { stepSize: 20 } } },
+                plugins: { tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${ctx.raw.toFixed(1)}分` } } }
+            }
+        });
+    }
+    
+    document.getElementById("generateReportBtn").addEventListener("click", () => {
+        let allInputs = document.querySelectorAll('.score-input');
+        let valid = true;
+        allInputs.forEach(inp => { let v = parseFloat(inp.value); if (isNaN(v) || v<1 || v>10) { valid=false; inp.style.borderColor='red';} else inp.style.borderColor=''; });
+        if(!valid){ alert("请确保所有评分在1~10分之间"); return; }
+        renderReport();
+        window.scrollTo({ top: document.getElementById("resultPanel").offsetTop - 20, behavior: 'smooth' });
+    });
+</script>
+</body>
+</html>
